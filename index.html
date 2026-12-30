@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ДЕМО — THE FADE | Барбершоп Нальчик</title>
+  <title>ДЕМО — THE FADE barbershop (est. 2025) | Нальчик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
       padding: 0 20px;
     }
 
-    /* Водяной знак демо-версии поверх сайта (не мешает нажимать кнопки) */
+    /* Водяной знак демо-версии */
     .demo-watermark {
       position: fixed;
       inset: 0;
@@ -93,40 +93,55 @@
       vertical-align: middle;
     }
 
-    /* Шапка */
+    /* Шапка с фирменной вывеской */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(9, 9, 11, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      height: 68px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.05;
+    }
+    .brand-est {
+      font-size: 9px;
+      font-weight: 500;
       letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+    .brand-main {
+      font-family: Georgia, 'Noto Serif', serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
       text-transform: uppercase;
+      margin: 2px 0;
     }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border: 1px solid var(--border-strong);
-      display: grid;
-      place-items: center;
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: lowercase;
     }
-    .nav-links { display: none; gap: 32px; }
+
+    .nav-links { display: none; gap: 28px; }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
@@ -274,8 +289,8 @@
     .fact-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
     /* Секции */
-    section.block { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    .sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+    section.block { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
     .sec-num { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
     .sec-title {
       font-size: clamp(26px, 5vw, 36px);
@@ -285,43 +300,160 @@
     }
     .sec-sub { color: var(--muted); font-size: 14px; max-width: 480px; }
 
-    /* Прайс */
-    .price-table { border-top: 1px solid var(--border); }
-    .price-row {
-      display: grid;
-      grid-template-columns: 36px 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 22px 8px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .price-row:hover { background: var(--surface); }
-    .row-idx { font-size: 12px; color: var(--muted); }
-    .row-name { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
-    .row-desc { font-size: 13px; color: var(--muted); }
-    .row-right { text-align: right; }
-    .row-cost { font-size: 17px; font-weight: 500; color: var(--text); }
-    .row-act {
-      font-size: 11px;
-      letter-spacing: 0.08em;
+    /* Прайс кубиками в 2 столбца */
+    .cat-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--text);
+      padding-left: 10px;
+      border-left: 2px solid var(--accent);
+      margin: 28px 0 14px;
+    }
+    .cat-label:first-of-type { margin-top: 0; }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .price-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .price-card.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+    }
+    .card-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .card-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
       margin-top: 4px;
     }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .card-go {
+      font-size: 11px;
+      color: var(--muted);
+    }
 
-    /* Отзывы */
+    /* Мастера */
+    .masters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .master-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .master-role {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .master-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .master-rating {
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .master-rating span {
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .btn-master {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-master:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Отзывы 2x2 */
     .reviews-grid {
       display: grid;
       grid-template-columns: 1fr;
       border: 1px solid var(--border);
       background: var(--surface);
     }
-    .rev-card { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+    .rev-card {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .rev-card:last-child { border-bottom: none; }
-    .rev-stars { font-size: 11px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 14px; }
-    .rev-quote { font-size: 15px; color: var(--text); margin-bottom: 16px; }
-    .rev-meta { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .rev-stars {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .rev-quote {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .rev-meta {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
 
     /* FAQ */
     .faq-list { border-top: 1px solid var(--border); }
@@ -330,7 +462,7 @@
       width: 100%;
       background: none;
       border: none;
-      padding: 22px 0;
+      padding: 20px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -343,15 +475,15 @@
       cursor: pointer;
     }
     .faq-sign { font-size: 18px; color: var(--accent); flex-shrink: 0; }
-    .faq-ans { display: none; padding-bottom: 22px; font-size: 14px; color: var(--muted); max-width: 680px; }
+    .faq-ans { display: none; padding-bottom: 20px; font-size: 14px; color: var(--muted); max-width: 680px; }
     .faq-item.active .faq-ans { display: block; }
 
     /* Локация */
     .loc-grid { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); }
-    .loc-box { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+    .loc-box { padding: 26px 22px; border-bottom: 1px solid var(--border); }
     .loc-box:last-child { border-bottom: none; }
     .loc-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-    .loc-val { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+    .loc-val { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
     .loc-link {
       color: var(--accent);
       text-decoration: none;
@@ -362,9 +494,32 @@
       padding-bottom: 2px;
       display: inline-block;
     }
+    .ig-demo-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ig-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ig-tag {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      padding: 4px 8px;
+    }
+
     .cta-strip {
-      margin-top: 32px;
-      padding: 32px 24px;
+      margin-top: 28px;
+      padding: 28px 22px;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       display: flex;
@@ -373,10 +528,10 @@
       justify-content: space-between;
       align-items: flex-start;
     }
-    .cta-strip h3 { font-size: 22px; font-weight: 600; text-transform: uppercase; }
+    .cta-strip h3 { font-size: 20px; font-weight: 600; text-transform: uppercase; }
     .cta-strip p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 
-    /* Подвал с отступом под нижнюю демо-плашку */
+    /* Подвал */
     footer {
       padding: 36px 0 74px;
       font-size: 12px;
@@ -404,13 +559,15 @@
       border: 1px solid var(--border-strong);
       width: 100%;
       max-width: 480px;
-      padding: 24px 20px 28px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px 18px 26px;
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .modal-head h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -427,14 +584,24 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--muted);
-      margin: 16px 0 8px;
+      margin: 14px 0 7px;
+    }
+    .service-select {
+      width: 100%;
+      padding: 12px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-family: inherit;
       font-size: 12px;
       cursor: pointer;
@@ -447,7 +614,7 @@
     }
     .name-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -457,11 +624,11 @@
     }
     .wa-submit {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 18px;
       background: var(--accent);
       color: var(--bg);
       border: none;
-      padding: 15px;
+      padding: 14px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -471,8 +638,8 @@
     }
     .demo-preview-box {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 14px;
+      padding: 13px;
       background: var(--bg);
       border: 1px solid var(--accent);
       font-size: 13px;
@@ -484,7 +651,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .demo-preview-msg {
       white-space: pre-line;
@@ -500,9 +667,12 @@
       .fact-cell { padding: 28px 20px; border-bottom: none; }
       .fact-cell:nth-child(2n) { border-right: 1px solid var(--border); }
       .fact-cell:last-child { border-right: none; }
+      .card-name { font-size: 16px; }
+      .card-price { font-size: 16px; }
+      .masters-grid { grid-template-columns: 1fr 1fr; }
       .reviews-grid { grid-template-columns: 1fr 1fr; }
-      .rev-card { border-bottom: none; border-right: 1px solid var(--border); }
-      .rev-card:last-child { border-right: none; }
+      .rev-card:nth-child(odd) { border-right: 1px solid var(--border); }
+      .rev-card:nth-last-child(-n+2) { border-bottom: none; }
       .loc-grid { grid-template-columns: repeat(3, 1fr); }
       .loc-box { border-bottom: none; border-right: 1px solid var(--border); }
       .loc-box:last-child { border-right: none; }
@@ -526,18 +696,15 @@
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
-        <div class="brand-mark">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 2H12M2 7H9M2 12H6" stroke="#c2a67e" stroke-width="1.6"/>
-          </svg>
-        </div>
-        The Fade
+        <span class="brand-est">est. 2025</span>
+        <span class="brand-main">THE FADE</span>
+        <span class="brand-sub">barbershop</span>
       </a>
 
       <nav class="nav-links">
         <a href="#price">Прайс</a>
+        <a href="#masters">Мастера</a>
         <a href="#reviews">Отзывы</a>
-        <a href="#faq">Вопросы</a>
         <a href="#location">Контакты</a>
       </nav>
 
@@ -551,9 +718,10 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#price" onclick="toggleMenu()">Прайс-лист</a>
+      <a href="#masters" onclick="toggleMenu()">Мастера</a>
       <a href="#reviews" onclick="toggleMenu()">Отзывы</a>
       <a href="#faq" onclick="toggleMenu()">Частые вопросы</a>
-      <a href="#location" onclick="toggleMenu()">Адрес и телефон</a>
+      <a href="#location" onclick="toggleMenu()">Адрес и контакты</a>
     </div>
   </header>
 
@@ -561,10 +729,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker mono">// Барбершоп · Центр Нальчика</div>
+          <div class="kicker mono">// Est. 2025 · Центр Нальчика</div>
           <h1>Точная форма.<br>Чистый фейд.</h1>
           <p class="hero-lead">
-            Мужские и детские стрижки, оформление бороды и мастера, которые работают на результат, а не на скорость.
+            Мужские и детские стрижки, опасное бритьё, уход и мастера, которые работают на результат, а не на скорость.
           </p>
           <div class="hero-actions">
             <button class="btn-solid" onclick="openBooking()">Записаться в кресло</button>
@@ -579,7 +747,7 @@
             onerror="this.style.display='none'"
           />
           <div class="hero-media-tag mono">
-            <span>THE FADE / ДЕМО</span>
+            <span>THE FADE · EST. 2025</span>
             <span>НОГМОВА, 63</span>
           </div>
         </div>
@@ -598,7 +766,7 @@
         </div>
         <div class="fact-cell">
           <div class="fact-title">Мужчины и дети</div>
-          <div class="fact-desc">Мужские и детские стрижки</div>
+          <div class="fact-desc">Стрижки, борода и уход</div>
         </div>
         <div class="fact-cell">
           <div class="fact-title">Оплата картой</div>
@@ -612,68 +780,171 @@
         <div class="sec-head">
           <div class="sec-num mono">01 / Услуги</div>
           <h2 class="sec-title">Прайс-лист</h2>
-          <p class="sec-sub">Нажмите на нужную услугу, чтобы проверить работу формы записи.</p>
+          <p class="sec-sub">Нажмите на любую карточку услуги, чтобы проверить запись.</p>
         </div>
 
-        <div class="price-table">
-          <div class="price-row" onclick="openBooking('Мужская стрижка')">
-            <div class="row-idx mono">01</div>
-            <div>
-              <div class="row-name">Мужская стрижка</div>
-              <div class="row-desc">Фейд или классика, подбор формы и укладка</div>
-            </div>
-            <div class="row-right">
-              <div class="row-cost mono">1 200 ₽</div>
-              <div class="row-act">Записаться ↗</div>
+        <div class="cat-label">Стрижка</div>
+        <div class="price-grid">
+          <div class="price-card" onclick="openBooking('Мужская стрижка')">
+            <div class="card-name">Мужская стрижка</div>
+            <div class="card-foot">
+              <span class="card-price mono">1 200 ₽</span>
+              <span class="card-go">↗</span>
             </div>
           </div>
 
-          <div class="price-row" onclick="openBooking('Детская стрижка')">
-            <div class="row-idx mono">02</div>
-            <div>
-              <div class="row-name">Детская стрижка</div>
-              <div class="row-desc">Аккуратная стрижка для мальчиков</div>
-            </div>
-            <div class="row-right">
-              <div class="row-cost mono">1 000 ₽</div>
-              <div class="row-act">Записаться ↗</div>
+          <div class="price-card" onclick="openBooking('Детская стрижка')">
+            <div class="card-name">Детская стрижка</div>
+            <div class="card-foot">
+              <span class="card-price mono">1 000 ₽</span>
+              <span class="card-go">↗</span>
             </div>
           </div>
 
-          <div class="price-row" onclick="openBooking('Моделирование бороды')">
-            <div class="row-idx mono">03</div>
-            <div>
-              <div class="row-name">Моделирование бороды</div>
-              <div class="row-desc">Форма, переходы и чёткие контуры</div>
-            </div>
-            <div class="row-right">
-              <div class="row-cost mono">900 ₽</div>
-              <div class="row-act">Записаться ↗</div>
+          <div class="price-card" onclick="openBooking('Опасное бритьё')">
+            <div class="card-name">Опасное бритьё</div>
+            <div class="card-foot">
+              <span class="card-price mono">900 ₽</span>
+              <span class="card-go">↗</span>
             </div>
           </div>
 
-          <div class="price-row" onclick="openBooking('Стрижка машинкой')">
-            <div class="row-idx mono">04</div>
-            <div>
-              <div class="row-name">Стрижка машинкой</div>
-              <div class="row-desc">Под одну-две насадки, без ножниц</div>
-            </div>
-            <div class="row-right">
-              <div class="row-cost mono">700 ₽</div>
-              <div class="row-act">Записаться ↗</div>
+          <div class="price-card" onclick="openBooking('Моделирование бороды')">
+            <div class="card-name">Моделирование бороды</div>
+            <div class="card-foot">
+              <span class="card-price mono">900 ₽</span>
+              <span class="card-go">↗</span>
             </div>
           </div>
 
-          <div class="price-row" onclick="openBooking('Стрижка + Борода')">
-            <div class="row-idx mono">05</div>
+          <div class="price-card" onclick="openBooking('Стрижка машинкой')">
+            <div class="card-name">Стрижка машинкой</div>
+            <div class="card-foot">
+              <span class="card-price mono">700 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Окантовка')">
+            <div class="card-name">Окантовка</div>
+            <div class="card-foot">
+              <span class="card-price mono">600 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card wide" onclick="openBooking('Укладка')">
+            <div class="card-name">Укладка</div>
+            <div class="card-foot">
+              <span class="card-price mono">500 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-label">Уход</div>
+        <div class="price-grid">
+          <div class="price-card" onclick="openBooking('Камуфляж седины')">
+            <div class="card-name">Камуфляж седины</div>
+            <div class="card-foot">
+              <span class="card-price mono">1 000 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Уход за лицом')">
             <div>
-              <div class="row-name">Стрижка + Борода</div>
-              <div class="row-desc">Полное приведение в порядок за один визит</div>
+              <div class="card-name">Уход за лицом</div>
+              <div class="card-note">обезжиривание, скраб, глина, увлажняющий крем</div>
             </div>
-            <div class="row-right">
-              <div class="row-cost mono">1 900 ₽</div>
-              <div class="row-act">Записаться ↗</div>
+            <div class="card-foot">
+              <span class="card-price mono">700 ₽</span>
+              <span class="card-go">↗</span>
             </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Чистка лица')">
+            <div>
+              <div class="card-name">Чистка лица</div>
+              <div class="card-note">чёрная маска, скраб</div>
+            </div>
+            <div class="card-foot">
+              <span class="card-price mono">500 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Чёрная маска')">
+            <div class="card-name">Чёрная маска</div>
+            <div class="card-foot">
+              <span class="card-price mono">300 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Ушные свечи')">
+            <div class="card-name">Ушные свечи</div>
+            <div class="card-foot">
+              <span class="card-price mono">300 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Скрабирование лица')">
+            <div class="card-name">Скрабирование лица</div>
+            <div class="card-foot">
+              <span class="card-price mono">200 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Патчи')">
+            <div class="card-name">Патчи</div>
+            <div class="card-foot">
+              <span class="card-price mono">200 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+
+          <div class="price-card" onclick="openBooking('Удаление волос воском')">
+            <div>
+              <div class="card-name">Удаление волос воском</div>
+              <div class="card-note">1 зона</div>
+            </div>
+            <div class="card-foot">
+              <span class="card-price mono">200 ₽</span>
+              <span class="card-go">↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="masters">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num mono">02 / Команда</div>
+          <h2 class="sec-title">Мастера</h2>
+          <p class="sec-sub">Выберите своего барбера или запишитесь к свободному специалисту.</p>
+        </div>
+
+        <div class="masters-grid">
+          <div class="master-card">
+            <div>
+              <div class="master-role mono">Старший мастер</div>
+              <div class="master-name">Тимур Утеулиев</div>
+              <div class="master-rating mono">★★★★★ 5.0 <span>· 59 отзывов</span></div>
+            </div>
+            <button class="btn-master" onclick="openBooking(null, 'Тимур Утеулиев')">Выбрать ↗</button>
+          </div>
+
+          <div class="master-card">
+            <div>
+              <div class="master-role mono">Старший мастер</div>
+              <div class="master-name">Рустам Сонов</div>
+              <div class="master-rating mono">★★★★★ 5.0 <span>· 36 отзывов</span></div>
+            </div>
+            <button class="btn-master" onclick="openBooking(null, 'Рустам Сонов')">Выбрать ↗</button>
           </div>
         </div>
       </div>
@@ -682,20 +953,41 @@
     <section class="block" id="reviews">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num mono">02 / Репутация</div>
+          <div class="sec-num mono">03 / Репутация</div>
           <h2 class="sec-title">Отзывы гостей</h2>
         </div>
 
         <div class="reviews-grid">
           <div class="rev-card">
-            <div class="rev-stars mono">★★★★★ &nbsp;ЯНДЕКС КАРТЫ</div>
-            <p class="rev-quote">«Ребята знают своё дело. Сделали ровно так, как просил — и по времени всё чётко, без задержек».</p>
-            <div class="rev-meta mono">Постоянный клиент</div>
+            <div>
+              <div class="rev-stars mono">★★★★★ &nbsp;5 ОКТЯБРЯ 2025</div>
+              <p class="rev-quote">«Стригся у всех мастеров, остался доволен всеми мастерами, каждый является профессионалом своего дела. Все предпочтения учитывают и стригут как надо. Сервис на высшем уровне».</p>
+            </div>
+            <div class="rev-meta mono">Астамур</div>
           </div>
+
           <div class="rev-card">
-            <div class="rev-stars mono">★★★★★ &nbsp;ЯНДЕКС КАРТЫ</div>
-            <p class="rev-quote">«Спокойная мужская атмосфера, внимательные мастера. Хожу сюда постоянно — всё устраивает на 100%».</p>
-            <div class="rev-meta mono">Отзыв гостя · Рейтинг 4.9</div>
+            <div>
+              <div class="rev-stars mono">★★★★★ &nbsp;29 МАРТА 2026</div>
+              <p class="rev-quote">«Всех приветствую и всем рекомендую мастера Тимура — идеально выполнил свою работу, все было на высшем уровне».</p>
+            </div>
+            <div class="rev-meta mono">Кязим</div>
+          </div>
+
+          <div class="rev-card">
+            <div>
+              <div class="rev-stars mono">★★★★★ &nbsp;21 МАРТА 2026</div>
+              <p class="rev-quote">«Стрижки у Тимура — просто лучший мастер, очень внимательный, знает своё дело, волосы даже отрастают красиво».</p>
+            </div>
+            <div class="rev-meta mono">Гость И.</div>
+          </div>
+
+          <div class="rev-card">
+            <div>
+              <div class="rev-stars mono">★★★★★ &nbsp;26 СЕНТЯБРЯ 2025</div>
+              <p class="rev-quote">«Тимур самый лучший барбер в КБР, как он стрижёт и как предоставляет услугу — просто высший класс, кофе, конфеты 👌👍».</p>
+            </div>
+            <div class="rev-meta mono">Азрет</div>
           </div>
         </div>
       </div>
@@ -704,7 +996,7 @@
     <section class="block" id="faq">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num mono">03 / Информация</div>
+          <div class="sec-num mono">04 / Информация</div>
           <h2 class="sec-title">Частые вопросы</h2>
         </div>
 
@@ -721,14 +1013,14 @@
               Сколько по времени длится стрижка?
               <span class="faq-sign mono">+</span>
             </button>
-            <div class="faq-ans">Обычно мужская стрижка занимает 40–50 минут, а комплекс «стрижка + борода» — около одного часа. Мастера не гонятся за скоростью и аккуратно доводят форму.</div>
+            <div class="faq-ans">Обычно мужская стрижка занимает 40–50 минут, а с оформлением бороды — около одного часа. Мастера не гонятся за скоростью и аккуратно доводят форму.</div>
           </div>
           <div class="faq-item">
             <button class="faq-btn">
               Можно ли записаться к конкретному барберу?
               <span class="faq-sign mono">+</span>
             </button>
-            <div class="faq-ans">Да, при записи в WhatsApp или по телефону просто укажите имя мастера, к которому хотите попасть — администратор подберёт свободное время именно к нему.</div>
+            <div class="faq-ans">Да, в форме записи вы можете сразу выбрать Тимура или Рустама либо указать имя мастера при звонке — подберём удобное окно.</div>
           </div>
         </div>
       </div>
@@ -737,7 +1029,7 @@
     <section class="block" id="location" style="border-bottom: none;">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num mono">04 / Локация</div>
+          <div class="sec-num mono">05 / Локация</div>
           <h2 class="sec-title">Контакты и график</h2>
         </div>
 
@@ -747,11 +1039,18 @@
             <div class="loc-val">г. Нальчик, ул. Ногмова, 63</div>
             <a class="loc-link mono" href="https://yandex.ru/maps/?text=Нальчик,%20ул.%20Ногмова,%2063" target="_blank">Открыть карту ↗</a>
           </div>
+
           <div class="loc-box">
-            <div class="loc-label mono">Телефон / WhatsApp</div>
+            <div class="loc-label mono">WhatsApp и соцсети</div>
             <div class="loc-val mono">+7 (938) 914-52-60</div>
             <a class="loc-link mono" href="tel:+79389145260">Позвонить ↗</a>
+
+            <div class="ig-demo-row">
+              <span class="ig-title">Instagram</span>
+              <span class="ig-tag mono">Демо · без перехода</span>
+            </div>
           </div>
+
           <div class="loc-box">
             <div class="loc-label mono">Режим работы</div>
             <div class="loc-val mono">10:00 — 21:00</div>
@@ -762,7 +1061,7 @@
         <div class="cta-strip">
           <div>
             <h3>Нужна стрижка сегодня?</h3>
-            <p>Выберите услугу и удобное время — заявка улетит сразу в WhatsApp.</p>
+            <p>Выберите услугу, мастера и удобное время — заявка улетит сразу в WhatsApp.</p>
           </div>
           <button class="btn-solid" onclick="openBooking()">Записаться сейчас</button>
         </div>
@@ -772,12 +1071,12 @@
 
   <footer>
     <div class="container foot-wrap mono">
-      <span>© THE FADE · ДЕМО-ВЕРСИЯ</span>
+      <span>© THE FADE BARBERSHOP · EST. 2025 · ДЕМО</span>
       <a href="#">Наверх ↑</a>
     </div>
   </footer>
 
-  <!-- Модалка (в демо-режиме показывает превью вместо отправки) -->
+  <!-- Модалка (демо-режим) -->
   <div class="modal-bg" id="bookingModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -786,29 +1085,46 @@
       </div>
 
       <span class="field-label mono">01 / Услуга</span>
-      <div class="chips" id="serviceChips">
-        <button class="chip selected" onclick="selectChip(this, 'service')">Мужская стрижка</button>
-        <button class="chip" onclick="selectChip(this, 'service')">Детская стрижка</button>
-        <button class="chip" onclick="selectChip(this, 'service')">Моделирование бороды</button>
-        <button class="chip" onclick="selectChip(this, 'service')">Стрижка машинкой</button>
-        <button class="chip" onclick="selectChip(this, 'service')">Стрижка + Борода</button>
+      <select class="service-select" id="serviceSelect" onchange="hidePreview()">
+        <option value="Мужская стрижка">Мужская стрижка — 1 200 ₽</option>
+        <option value="Детская стрижка">Детская стрижка — 1 000 ₽</option>
+        <option value="Опасное бритьё">Опасное бритьё — 900 ₽</option>
+        <option value="Моделирование бороды">Моделирование бороды — 900 ₽</option>
+        <option value="Стрижка машинкой">Стрижка машинкой — 700 ₽</option>
+        <option value="Окантовка">Окантовка — 600 ₽</option>
+        <option value="Укладка">Укладка — 500 ₽</option>
+        <option value="Камуфляж седины">Камуфляж седины — 1 000 ₽</option>
+        <option value="Уход за лицом">Уход за лицом — 700 ₽</option>
+        <option value="Чистка лица">Чистка лица — 500 ₽</option>
+        <option value="Чёрная маска">Чёрная маска — 300 ₽</option>
+        <option value="Ушные свечи">Ушные свечи — 300 ₽</option>
+        <option value="Скрабирование лица">Скрабирование лица — 200 ₽</option>
+        <option value="Патчи">Патчи — 200 ₽</option>
+        <option value="Удаление волос воском">Удаление волос воском (1 зона) — 200 ₽</option>
+      </select>
+
+      <span class="field-label mono">02 / Мастер</span>
+      <div class="chips" id="masterChips">
+        <button class="chip selected" onclick="selectChip(this, 'master')">Любой мастер</button>
+        <button class="chip" onclick="selectChip(this, 'master')">Тимур Утеулиев</button>
+        <button class="chip" onclick="selectChip(this, 'master')">Рустам Сонов</button>
       </div>
 
-      <span class="field-label mono">02 / День</span>
+      <span class="field-label mono">03 / День</span>
       <div class="chips" id="dayChips">
         <button class="chip selected" onclick="selectChip(this, 'day')">Сегодня</button>
         <button class="chip" onclick="selectChip(this, 'day')">Завтра</button>
         <button class="chip" onclick="selectChip(this, 'day')">На днях</button>
       </div>
 
-      <span class="field-label mono">03 / Время</span>
+      <span class="field-label mono">04 / Время</span>
       <div class="chips" id="timeChips">
         <button class="chip" onclick="selectChip(this, 'time')">10:00 – 13:00</button>
         <button class="chip selected" onclick="selectChip(this, 'time')">13:00 – 17:00</button>
         <button class="chip" onclick="selectChip(this, 'time')">17:00 – 21:00</button>
       </div>
 
-      <span class="field-label mono">04 / Ваше имя</span>
+      <span class="field-label mono">05 / Ваше имя</span>
       <input type="text" class="name-input" id="clientName" placeholder="Например, Тимур" />
 
       <button class="wa-submit" onclick="previewWhatsApp()">Проверить отправку ↗</button>
@@ -836,26 +1152,33 @@
     });
 
     const state = {
-      service: 'Мужская стрижка',
+      master: 'Любой мастер',
       day: 'Сегодня',
       time: '13:00 – 17:00'
     };
+
+    function hidePreview() {
+      document.getElementById('demoPreview').classList.remove('show');
+    }
 
     function selectChip(el, type) {
       el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
       state[type] = el.textContent.trim();
-      document.getElementById('demoPreview').classList.remove('show');
+      hidePreview();
     }
 
-    function openBooking(serviceName) {
+    function openBooking(serviceName, masterName) {
       if (serviceName) {
-        state.service = serviceName;
-        document.querySelectorAll('#serviceChips .chip').forEach(c => {
-          c.classList.toggle('selected', c.textContent.trim() === serviceName);
+        document.getElementById('serviceSelect').value = serviceName;
+      }
+      if (masterName) {
+        state.master = masterName;
+        document.querySelectorAll('#masterChips .chip').forEach(c => {
+          c.classList.toggle('selected', c.textContent.trim() === masterName);
         });
       }
-      document.getElementById('demoPreview').classList.remove('show');
+      hidePreview();
       document.getElementById('bookingModal').classList.add('open');
     }
 
@@ -868,8 +1191,9 @@
     });
 
     function previewWhatsApp() {
+      const service = document.getElementById('serviceSelect').value;
       const name = document.getElementById('clientName').value.trim();
-      let msg = `Здравствуйте! Хочу записаться в THE FADE.\nУслуга: ${state.service}\nКогда: ${state.day}, ${state.time}`;
+      let msg = `Здравствуйте! Хочу записаться в THE FADE.\nУслуга: ${service}\nМастер: ${state.master}\nКогда: ${state.day}, ${state.time}`;
       if (name) msg += `\nИмя: ${name}`;
       msg += `\n\n(В полной версии это сообщение сразу откроется в вашем WhatsApp +7 938 914-52-60)`;
       document.getElementById('demoPreviewText').textContent = msg;
